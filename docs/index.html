@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ml-churn-serving-api — MLOps &amp; Drift Observability</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">MLflow + FastAPI + Drift Monitoring</div>
+      <h1>ml-churn-serving-api</h1>
+      <p class="subtitle">
+        End-to-end churn prediction pipeline comparing Logistic Regression, Random Forest, and XGBoost with MLflow tracking, F1 threshold tuning, and statistical production drift detection.
+      </p>
+      <div id="meta-strip" class="meta-strip">Loading ML metrics...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Model Comparison Leaderboard (Holdout Test Set)</h2>
+        <span class="hint">Promoted champion selected by PR-AUC &amp; ROC-AUC</span>
+      </div>
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Threshold</th>
+              <th>CV ROC-AUC</th>
+              <th>Holdout ROC-AUC</th>
+              <th>Holdout PR-AUC</th>
+              <th>F1</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>Brier</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <div class="card-header">
+          <h2>ROC &amp; PR Curves</h2>
+          <span class="hint">Holdout ROC curves across candidate models</span>
+        </div>
+        <div id="roc-chart" class="chart-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Top Feature Importances</h2>
+          <span class="hint">Normalized champion model feature weights</span>
+        </div>
+        <div id="importance-chart" class="chart-box"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Normal vs. Drifted Batch PSI Comparison</h2>
+        <span class="hint">Thresholds: &lt;0.10 Pass, 0.10–0.25 Warning, &gt;0.25 Critical</span>
+      </div>
+      <div id="psi-chart" class="chart-box"></div>
+      <div class="table-wrap" style="margin-top: 1rem;">
+        <table id="drift-summary-table">
+          <thead>
+            <tr>
+              <th>Batch</th>
+              <th>Rows</th>
+              <th>Overall Status</th>
+              <th>Prediction PSI</th>
+              <th>Mean Pred Prob</th>
+              <th>Predicted Churn Rate</th>
+              <th>Critical</th>
+              <th>Warning</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Generated from <code>docs/data/ml_metrics.json</code> via <code>python -m src.monitoring.drift_monitor</code>.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

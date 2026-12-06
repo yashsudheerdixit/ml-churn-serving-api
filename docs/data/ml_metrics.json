@@ -1,0 +1,1068 @@
+{
+  "generated_at": "2026-12-06T22:52:43.633094+00:00",
+  "champion": {
+    "model_name": "xgboost",
+    "model_version": "v1.2",
+    "optimal_threshold": 0.61,
+    "train_rows": 10000,
+    "holdout_rows": 2500,
+    "metrics": {
+      "roc_auc": 0.8286,
+      "pr_auc": 0.6093,
+      "f1": 0.5511,
+      "precision": 0.5349,
+      "recall": 0.5684,
+      "brier_score": 0.1606,
+      "confusion_matrix": {
+        "tn": 1735,
+        "fp": 253,
+        "fn": 221,
+        "tp": 291
+      }
+    },
+    "top_feature_importances": [
+      {
+        "feature": "contract_type_month-to-month",
+        "importance": 0.3019
+      },
+      {
+        "feature": "tickets_per_month",
+        "importance": 0.1187
+      },
+      {
+        "feature": "contract_type_two-year",
+        "importance": 0.1007
+      },
+      {
+        "feature": "contract_type_one-year",
+        "importance": 0.0841
+      },
+      {
+        "feature": "support_tickets_30d",
+        "importance": 0.0784
+      },
+      {
+        "feature": "tenure_months",
+        "importance": 0.05
+      },
+      {
+        "feature": "engagement_score",
+        "importance": 0.031
+      },
+      {
+        "feature": "payment_method_electronic_check",
+        "importance": 0.0292
+      },
+      {
+        "feature": "plan_tier_enterprise",
+        "importance": 0.0257
+      },
+      {
+        "feature": "usage_trend_ratio",
+        "importance": 0.0242
+      },
+      {
+        "feature": "monthly_charges",
+        "importance": 0.0218
+      },
+      {
+        "feature": "charge_per_login",
+        "importance": 0.0216
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "model_name": "xgboost",
+      "optimal_threshold": 0.61,
+      "cv_metrics": {
+        "roc_auc": 0.8135,
+        "pr_auc": 0.5803,
+        "f1": 0.5359,
+        "precision": 0.5287,
+        "recall": 0.5433,
+        "brier_score": 0.1614
+      },
+      "holdout_metrics": {
+        "roc_auc": 0.8286,
+        "pr_auc": 0.6093,
+        "f1": 0.5511,
+        "precision": 0.5349,
+        "recall": 0.5684,
+        "brier_score": 0.1606,
+        "confusion_matrix": {
+          "tn": 1735,
+          "fp": 253,
+          "fn": 221,
+          "tp": 291
+        }
+      },
+      "roc_curve": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.007,
+          "y": 0.1758
+        },
+        {
+          "x": 0.0161,
+          "y": 0.252
+        },
+        {
+          "x": 0.0236,
+          "y": 0.3047
+        },
+        {
+          "x": 0.0347,
+          "y": 0.3613
+        },
+        {
+          "x": 0.0448,
+          "y": 0.4141
+        },
+        {
+          "x": 0.0573,
+          "y": 0.4512
+        },
+        {
+          "x": 0.0755,
+          "y": 0.4785
+        },
+        {
+          "x": 0.0921,
+          "y": 0.5117
+        },
+        {
+          "x": 0.1162,
+          "y": 0.5508
+        },
+        {
+          "x": 0.1464,
+          "y": 0.5918
+        },
+        {
+          "x": 0.163,
+          "y": 0.623
+        },
+        {
+          "x": 0.1801,
+          "y": 0.6543
+        },
+        {
+          "x": 0.1977,
+          "y": 0.6816
+        },
+        {
+          "x": 0.2218,
+          "y": 0.7168
+        },
+        {
+          "x": 0.249,
+          "y": 0.75
+        },
+        {
+          "x": 0.2746,
+          "y": 0.7832
+        },
+        {
+          "x": 0.335,
+          "y": 0.8086
+        },
+        {
+          "x": 0.3662,
+          "y": 0.8359
+        },
+        {
+          "x": 0.422,
+          "y": 0.8652
+        },
+        {
+          "x": 0.4799,
+          "y": 0.8887
+        },
+        {
+          "x": 0.5357,
+          "y": 0.916
+        },
+        {
+          "x": 0.6247,
+          "y": 0.9453
+        },
+        {
+          "x": 0.7143,
+          "y": 0.9766
+        },
+        {
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "pr_curve": [
+        {
+          "x": 1.0,
+          "y": 0.2048
+        },
+        {
+          "x": 1.0,
+          "y": 0.2137
+        },
+        {
+          "x": 0.998,
+          "y": 0.2229
+        },
+        {
+          "x": 0.9941,
+          "y": 0.2326
+        },
+        {
+          "x": 0.9902,
+          "y": 0.2433
+        },
+        {
+          "x": 0.9805,
+          "y": 0.2535
+        },
+        {
+          "x": 0.9707,
+          "y": 0.2651
+        },
+        {
+          "x": 0.9531,
+          "y": 0.2756
+        },
+        {
+          "x": 0.9375,
+          "y": 0.2879
+        },
+        {
+          "x": 0.9199,
+          "y": 0.3013
+        },
+        {
+          "x": 0.9062,
+          "y": 0.318
+        },
+        {
+          "x": 0.8809,
+          "y": 0.3328
+        },
+        {
+          "x": 0.8574,
+          "y": 0.3512
+        },
+        {
+          "x": 0.834,
+          "y": 0.3726
+        },
+        {
+          "x": 0.7988,
+          "y": 0.3925
+        },
+        {
+          "x": 0.7754,
+          "y": 0.4232
+        },
+        {
+          "x": 0.7285,
+          "y": 0.4472
+        },
+        {
+          "x": 0.6758,
+          "y": 0.474
+        },
+        {
+          "x": 0.6152,
+          "y": 0.504
+        },
+        {
+          "x": 0.5586,
+          "y": 0.5489
+        },
+        {
+          "x": 0.4961,
+          "y": 0.6091
+        },
+        {
+          "x": 0.418,
+          "y": 0.6837
+        },
+        {
+          "x": 0.3066,
+          "y": 0.7512
+        },
+        {
+          "x": 0.1758,
+          "y": 0.8571
+        },
+        {
+          "x": 0.0,
+          "y": 1.0
+        }
+      ]
+    },
+    {
+      "model_name": "random_forest",
+      "optimal_threshold": 0.55,
+      "cv_metrics": {
+        "roc_auc": 0.8142,
+        "pr_auc": 0.5741,
+        "f1": 0.5322,
+        "precision": 0.5247,
+        "recall": 0.5398,
+        "brier_score": 0.1527
+      },
+      "holdout_metrics": {
+        "roc_auc": 0.8296,
+        "pr_auc": 0.5991,
+        "f1": 0.5564,
+        "precision": 0.5362,
+        "recall": 0.5781,
+        "brier_score": 0.1517,
+        "confusion_matrix": {
+          "tn": 1732,
+          "fp": 256,
+          "fn": 216,
+          "tp": 296
+        }
+      },
+      "roc_curve": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.008,
+          "y": 0.1621
+        },
+        {
+          "x": 0.0156,
+          "y": 0.2305
+        },
+        {
+          "x": 0.0252,
+          "y": 0.3105
+        },
+        {
+          "x": 0.0342,
+          "y": 0.3477
+        },
+        {
+          "x": 0.0463,
+          "y": 0.3887
+        },
+        {
+          "x": 0.0599,
+          "y": 0.4336
+        },
+        {
+          "x": 0.0765,
+          "y": 0.4688
+        },
+        {
+          "x": 0.1011,
+          "y": 0.5078
+        },
+        {
+          "x": 0.1157,
+          "y": 0.543
+        },
+        {
+          "x": 0.1313,
+          "y": 0.584
+        },
+        {
+          "x": 0.1504,
+          "y": 0.6289
+        },
+        {
+          "x": 0.171,
+          "y": 0.6641
+        },
+        {
+          "x": 0.1952,
+          "y": 0.6992
+        },
+        {
+          "x": 0.2279,
+          "y": 0.7324
+        },
+        {
+          "x": 0.2495,
+          "y": 0.7695
+        },
+        {
+          "x": 0.2847,
+          "y": 0.793
+        },
+        {
+          "x": 0.3174,
+          "y": 0.8203
+        },
+        {
+          "x": 0.3566,
+          "y": 0.8457
+        },
+        {
+          "x": 0.4125,
+          "y": 0.877
+        },
+        {
+          "x": 0.5101,
+          "y": 0.9023
+        },
+        {
+          "x": 0.5699,
+          "y": 0.9258
+        },
+        {
+          "x": 0.663,
+          "y": 0.9512
+        },
+        {
+          "x": 0.7555,
+          "y": 0.9746
+        },
+        {
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "pr_curve": [
+        {
+          "x": 1.0,
+          "y": 0.2048
+        },
+        {
+          "x": 0.998,
+          "y": 0.2133
+        },
+        {
+          "x": 0.9961,
+          "y": 0.2225
+        },
+        {
+          "x": 0.9902,
+          "y": 0.2317
+        },
+        {
+          "x": 0.9844,
+          "y": 0.2418
+        },
+        {
+          "x": 0.9727,
+          "y": 0.2515
+        },
+        {
+          "x": 0.9648,
+          "y": 0.2635
+        },
+        {
+          "x": 0.9453,
+          "y": 0.2733
+        },
+        {
+          "x": 0.9336,
+          "y": 0.2867
+        },
+        {
+          "x": 0.916,
+          "y": 0.3001
+        },
+        {
+          "x": 0.9004,
+          "y": 0.316
+        },
+        {
+          "x": 0.8848,
+          "y": 0.3343
+        },
+        {
+          "x": 0.8672,
+          "y": 0.3552
+        },
+        {
+          "x": 0.8496,
+          "y": 0.3796
+        },
+        {
+          "x": 0.8164,
+          "y": 0.4012
+        },
+        {
+          "x": 0.7852,
+          "y": 0.4286
+        },
+        {
+          "x": 0.7344,
+          "y": 0.4508
+        },
+        {
+          "x": 0.6895,
+          "y": 0.4836
+        },
+        {
+          "x": 0.6328,
+          "y": 0.5184
+        },
+        {
+          "x": 0.5508,
+          "y": 0.5413
+        },
+        {
+          "x": 0.4863,
+          "y": 0.5971
+        },
+        {
+          "x": 0.4102,
+          "y": 0.6709
+        },
+        {
+          "x": 0.3105,
+          "y": 0.7608
+        },
+        {
+          "x": 0.1719,
+          "y": 0.8381
+        },
+        {
+          "x": 0.0,
+          "y": 1.0
+        }
+      ]
+    },
+    {
+      "model_name": "logistic_regression",
+      "optimal_threshold": 0.58,
+      "cv_metrics": {
+        "roc_auc": 0.8051,
+        "pr_auc": 0.5543,
+        "f1": 0.5194,
+        "precision": 0.4382,
+        "recall": 0.6376,
+        "brier_score": 0.1805
+      },
+      "holdout_metrics": {
+        "roc_auc": 0.8156,
+        "pr_auc": 0.5726,
+        "f1": 0.5361,
+        "precision": 0.455,
+        "recall": 0.6523,
+        "brier_score": 0.1781,
+        "confusion_matrix": {
+          "tn": 1588,
+          "fp": 400,
+          "fn": 178,
+          "tp": 334
+        }
+      },
+      "roc_curve": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.007,
+          "y": 0.1484
+        },
+        {
+          "x": 0.0171,
+          "y": 0.2324
+        },
+        {
+          "x": 0.0297,
+          "y": 0.2832
+        },
+        {
+          "x": 0.0438,
+          "y": 0.3301
+        },
+        {
+          "x": 0.0599,
+          "y": 0.3711
+        },
+        {
+          "x": 0.0739,
+          "y": 0.4141
+        },
+        {
+          "x": 0.0971,
+          "y": 0.4512
+        },
+        {
+          "x": 0.1162,
+          "y": 0.4941
+        },
+        {
+          "x": 0.1348,
+          "y": 0.541
+        },
+        {
+          "x": 0.1514,
+          "y": 0.5742
+        },
+        {
+          "x": 0.1826,
+          "y": 0.627
+        },
+        {
+          "x": 0.2082,
+          "y": 0.6641
+        },
+        {
+          "x": 0.2294,
+          "y": 0.6953
+        },
+        {
+          "x": 0.2505,
+          "y": 0.7285
+        },
+        {
+          "x": 0.2822,
+          "y": 0.7559
+        },
+        {
+          "x": 0.3038,
+          "y": 0.7891
+        },
+        {
+          "x": 0.335,
+          "y": 0.8164
+        },
+        {
+          "x": 0.3632,
+          "y": 0.8418
+        },
+        {
+          "x": 0.4266,
+          "y": 0.8711
+        },
+        {
+          "x": 0.492,
+          "y": 0.8965
+        },
+        {
+          "x": 0.5563,
+          "y": 0.9238
+        },
+        {
+          "x": 0.6574,
+          "y": 0.9512
+        },
+        {
+          "x": 0.745,
+          "y": 0.9746
+        },
+        {
+          "x": 1.0,
+          "y": 1.0
+        }
+      ],
+      "pr_curve": [
+        {
+          "x": 1.0,
+          "y": 0.2048
+        },
+        {
+          "x": 1.0,
+          "y": 0.2137
+        },
+        {
+          "x": 0.998,
+          "y": 0.2229
+        },
+        {
+          "x": 0.9941,
+          "y": 0.2326
+        },
+        {
+          "x": 0.9824,
+          "y": 0.2414
+        },
+        {
+          "x": 0.9746,
+          "y": 0.252
+        },
+        {
+          "x": 0.9629,
+          "y": 0.2629
+        },
+        {
+          "x": 0.9492,
+          "y": 0.2744
+        },
+        {
+          "x": 0.9336,
+          "y": 0.2867
+        },
+        {
+          "x": 0.918,
+          "y": 0.3007
+        },
+        {
+          "x": 0.8984,
+          "y": 0.3153
+        },
+        {
+          "x": 0.8848,
+          "y": 0.3343
+        },
+        {
+          "x": 0.8633,
+          "y": 0.3536
+        },
+        {
+          "x": 0.8379,
+          "y": 0.3743
+        },
+        {
+          "x": 0.8008,
+          "y": 0.3935
+        },
+        {
+          "x": 0.75,
+          "y": 0.4094
+        },
+        {
+          "x": 0.707,
+          "y": 0.4341
+        },
+        {
+          "x": 0.6523,
+          "y": 0.4575
+        },
+        {
+          "x": 0.5938,
+          "y": 0.4864
+        },
+        {
+          "x": 0.5254,
+          "y": 0.5163
+        },
+        {
+          "x": 0.4492,
+          "y": 0.5516
+        },
+        {
+          "x": 0.377,
+          "y": 0.6166
+        },
+        {
+          "x": 0.2871,
+          "y": 0.7033
+        },
+        {
+          "x": 0.1719,
+          "y": 0.8381
+        },
+        {
+          "x": 0.0,
+          "y": 1.0
+        }
+      ]
+    }
+  ],
+  "drift_batches": [
+    {
+      "batch_name": "production_batch_normal",
+      "n_rows": 1000,
+      "overall_status": "HEALTHY",
+      "status_counts": {
+        "PASS": 9,
+        "WARNING": 0,
+        "CRITICAL": 0
+      },
+      "prediction_drift": {
+        "status": "PASS",
+        "psi": 0.007,
+        "ks_statistic": 0.0236,
+        "ks_pvalue": 0.813836,
+        "cur_mean_prob": 0.3695,
+        "ref_mean_prob": 0.3773,
+        "cur_predicted_churn_rate": 0.196
+      },
+      "numeric_features": {
+        "tenure_months": {
+          "status": "PASS",
+          "psi": 0.0145,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0216,
+          "ks_pvalue": 0.895402,
+          "cur_mean": 23.3479,
+          "ref_mean": 23.0885,
+          "cur_missing_rate": 0.04,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0095,
+          "missing_status": "PASS"
+        },
+        "monthly_charges": {
+          "status": "PASS",
+          "psi": 0.007,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0388,
+          "ks_pvalue": 0.239921,
+          "cur_mean": 77.803,
+          "ref_mean": 78.8665,
+          "cur_missing_rate": 0.027,
+          "ref_missing_rate": 0.0317,
+          "missing_delta": -0.0047,
+          "missing_status": "PASS"
+        },
+        "support_tickets_30d": {
+          "status": "PASS",
+          "psi": 0.0044,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0305,
+          "ks_pvalue": 0.527802,
+          "cur_mean": 1.2995,
+          "ref_mean": 1.2579,
+          "cur_missing_rate": 0.035,
+          "ref_missing_rate": 0.028,
+          "missing_delta": 0.007,
+          "missing_status": "PASS"
+        },
+        "login_days_30d": {
+          "status": "PASS",
+          "psi": 0.0184,
+          "psi_status": "PASS",
+          "ks_statistic": 0.022,
+          "ks_pvalue": 0.883369,
+          "cur_mean": 15.8925,
+          "ref_mean": 15.9075,
+          "cur_missing_rate": 0.033,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0025,
+          "missing_status": "PASS"
+        },
+        "usage_trend_ratio": {
+          "status": "PASS",
+          "psi": 0.0023,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0319,
+          "ks_pvalue": 0.468434,
+          "cur_mean": 1.021,
+          "ref_mean": 1.0166,
+          "cur_missing_rate": 0.032,
+          "ref_missing_rate": 0.0303,
+          "missing_delta": 0.0017,
+          "missing_status": "PASS"
+        }
+      },
+      "categorical_features": {
+        "contract_type": {
+          "status": "PASS",
+          "tvd": 0.0198,
+          "chi2_statistic": 2.2046,
+          "chi2_pvalue": 0.332112,
+          "cur_category_probs": {
+            "month-to-month": 0.4995,
+            "one-year": 0.2718,
+            "two-year": 0.2287
+          },
+          "ref_category_probs": {
+            "month-to-month": 0.5193,
+            "one-year": 0.2697,
+            "two-year": 0.211
+          },
+          "cur_missing_rate": 0.025,
+          "ref_missing_rate": 0.0299,
+          "missing_delta": -0.0049,
+          "missing_status": "PASS"
+        },
+        "payment_method": {
+          "status": "PASS",
+          "tvd": 0.0217,
+          "chi2_statistic": 3.0281,
+          "chi2_pvalue": 0.387319,
+          "cur_category_probs": {
+            "bank_transfer": 0.2581,
+            "credit_card": 0.3375,
+            "electronic_check": 0.2612,
+            "invoice": 0.1432
+          },
+          "ref_category_probs": {
+            "bank_transfer": 0.2388,
+            "credit_card": 0.3383,
+            "electronic_check": 0.2822,
+            "invoice": 0.1407
+          },
+          "cur_missing_rate": 0.043,
+          "ref_missing_rate": 0.0259,
+          "missing_delta": 0.0171,
+          "missing_status": "PASS"
+        },
+        "plan_tier": {
+          "status": "PASS",
+          "tvd": 0.0231,
+          "chi2_statistic": 3.3447,
+          "chi2_pvalue": 0.187805,
+          "cur_category_probs": {
+            "enterprise": 0.1489,
+            "growth": 0.3961,
+            "starter": 0.455
+          },
+          "ref_category_probs": {
+            "enterprise": 0.1671,
+            "growth": 0.373,
+            "starter": 0.46
+          },
+          "cur_missing_rate": 0.033,
+          "ref_missing_rate": 0.0286,
+          "missing_delta": 0.0044,
+          "missing_status": "PASS"
+        }
+      }
+    },
+    {
+      "batch_name": "production_batch_drifted",
+      "n_rows": 1000,
+      "overall_status": "CRITICAL_DRIFT",
+      "status_counts": {
+        "PASS": 0,
+        "WARNING": 0,
+        "CRITICAL": 9
+      },
+      "prediction_drift": {
+        "status": "CRITICAL",
+        "psi": 2.675,
+        "ks_statistic": 0.6324,
+        "ks_pvalue": 0.0,
+        "cur_mean_prob": 0.8198,
+        "ref_mean_prob": 0.3773,
+        "cur_predicted_churn_rate": 0.82
+      },
+      "numeric_features": {
+        "tenure_months": {
+          "status": "CRITICAL",
+          "psi": 0.9192,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3976,
+          "ks_pvalue": 0.0,
+          "cur_mean": 11.3597,
+          "ref_mean": 23.0885,
+          "cur_missing_rate": 0.116,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0855,
+          "missing_status": "CRITICAL"
+        },
+        "monthly_charges": {
+          "status": "CRITICAL",
+          "psi": 3.3397,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.4428,
+          "ks_pvalue": 0.0,
+          "cur_mean": 130.7737,
+          "ref_mean": 78.8665,
+          "cur_missing_rate": 0.117,
+          "ref_missing_rate": 0.0317,
+          "missing_delta": 0.0853,
+          "missing_status": "CRITICAL"
+        },
+        "support_tickets_30d": {
+          "status": "CRITICAL",
+          "psi": 2.4641,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.663,
+          "ks_pvalue": 0.0,
+          "cur_mean": 4.1546,
+          "ref_mean": 1.2579,
+          "cur_missing_rate": 0.127,
+          "ref_missing_rate": 0.028,
+          "missing_delta": 0.099,
+          "missing_status": "CRITICAL"
+        },
+        "login_days_30d": {
+          "status": "CRITICAL",
+          "psi": 0.98,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3983,
+          "ks_pvalue": 0.0,
+          "cur_mean": 9.6968,
+          "ref_mean": 15.9075,
+          "cur_missing_rate": 0.103,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0725,
+          "missing_status": "CRITICAL"
+        },
+        "usage_trend_ratio": {
+          "status": "CRITICAL",
+          "psi": 0.9979,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3822,
+          "ks_pvalue": 0.0,
+          "cur_mean": 0.7499,
+          "ref_mean": 1.0166,
+          "cur_missing_rate": 0.104,
+          "ref_missing_rate": 0.0303,
+          "missing_delta": 0.0737,
+          "missing_status": "CRITICAL"
+        }
+      },
+      "categorical_features": {
+        "contract_type": {
+          "status": "CRITICAL",
+          "tvd": 0.2528,
+          "chi2_statistic": 225.942,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "month-to-month": 0.7721,
+            "one-year": 0.1327,
+            "two-year": 0.0952
+          },
+          "ref_category_probs": {
+            "month-to-month": 0.5193,
+            "one-year": 0.2697,
+            "two-year": 0.211
+          },
+          "cur_missing_rate": 0.118,
+          "ref_missing_rate": 0.0299,
+          "missing_delta": 0.0881,
+          "missing_status": "CRITICAL"
+        },
+        "payment_method": {
+          "status": "CRITICAL",
+          "tvd": 0.1812,
+          "chi2_statistic": 147.4874,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "bank_transfer": 0.1795,
+            "credit_card": 0.2163,
+            "electronic_check": 0.4591,
+            "invoice": 0.145
+          },
+          "ref_category_probs": {
+            "bank_transfer": 0.2388,
+            "credit_card": 0.3383,
+            "electronic_check": 0.2822,
+            "invoice": 0.1407
+          },
+          "cur_missing_rate": 0.131,
+          "ref_missing_rate": 0.0259,
+          "missing_delta": 0.1051,
+          "missing_status": "CRITICAL"
+        },
+        "plan_tier": {
+          "status": "CRITICAL",
+          "tvd": 0.1569,
+          "chi2_statistic": 123.9557,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "enterprise": 0.2849,
+            "growth": 0.412,
+            "starter": 0.3031
+          },
+          "ref_category_probs": {
+            "enterprise": 0.1671,
+            "growth": 0.373,
+            "starter": 0.46
+          },
+          "cur_missing_rate": 0.119,
+          "ref_missing_rate": 0.0286,
+          "missing_delta": 0.0904,
+          "missing_status": "CRITICAL"
+        }
+      }
+    }
+  ]
+}
