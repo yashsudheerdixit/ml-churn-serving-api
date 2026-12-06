@@ -1,0 +1,14 @@
+services:
+  churn-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=INFO
+      - MODEL_ARTIFACT_PATH=/app/artifacts/champion_model.joblib
+      - MODEL_METADATA_PATH=/app/artifacts/model_metadata.json
+      - INFERENCE_LOG_PATH=/app/artifacts/inference_log.jsonl
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+    restart: unless-stopped
