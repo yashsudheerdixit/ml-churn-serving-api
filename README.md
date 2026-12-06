@@ -1,6 +1,11 @@
-# ml-churn-serving-api
+# ChurnGuard ML (`ml-churn-serving-api`)
 
-Production-grade **Machine Learning Engineering** repository implementing deterministic synthetic tabular dataset generation, leakage-free scikit-learn feature engineering, multi-model **MLflow** experiment tracking & registry promotion, **FastAPI + Docker** real-time/batch inference with strict Pydantic v2 validation, **automated statistical drift monitoring**, and a static **observability dashboard**.
+[![CI](https://github.com/yashsudheerdixit/ml-churn-serving-api/actions/workflows/ci.yml/badge.svg)](https://github.com/yashsudheerdixit/ml-churn-serving-api/actions/workflows/ci.yml)
+[![Live Dashboard](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2dd4bf?style=flat)](https://yashsudheerdixit.github.io/ml-churn-serving-api/)
+
+**Live Interactive Simulator & Drift Dashboard:** https://yashsudheerdixit.github.io/ml-churn-serving-api/
+
+Production-grade **Machine Learning Engineering** repository implementing deterministic synthetic tabular dataset generation, leakage-free scikit-learn feature engineering, multi-model **MLflow** experiment tracking & registry promotion, **FastAPI + Docker** real-time/batch inference with strict Pydantic v2 validation, **automated statistical drift monitoring**, and an **interactive web UI** (`/ui` locally, GitHub Pages live).
 
 ---
 

@@ -3,28 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ml-churn-serving-api — MLOps &amp; Drift Observability</title>
+  <title>ChurnGuard ML (ml-churn-serving-api) — Interactive Churn &amp; Drift UI</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <div class="badge">MLflow + FastAPI + Drift Monitoring</div>
-      <h1>ml-churn-serving-api</h1>
+      <div class="hero-top">
+        <div>
+          <div class="badge">MLflow Registry + FastAPI Inference + Drift Guardrails</div>
+          <h1>ChurnGuard ML <span class="repo-tag">ml-churn-serving-api</span></h1>
+        </div>
+        <div class="hero-links">
+          <a class="nav-pill" href="https://github.com/yashsudheerdixit/ml-churn-serving-api" target="_blank" rel="noopener">GitHub Repo</a>
+          <a class="nav-pill nav-pill-accent" href="#simulator">Try Risk Simulator</a>
+        </div>
+      </div>
       <p class="subtitle">
-        End-to-end churn prediction pipeline comparing Logistic Regression, Random Forest, and XGBoost with MLflow tracking, F1 threshold tuning, and statistical production drift detection.
+        An end-to-end ML system that trains &amp; compares <strong>Logistic Regression, Random Forest, and XGBoost</strong> in MLflow, serves calibrated real-time churn risk scores via <strong>FastAPI + Docker</strong>, and automatically detects <strong>data &amp; prediction drift</strong> (PSI, KS, Chi-Square, missingness) before silent model decay.
       </p>
       <div id="meta-strip" class="meta-strip">Loading ML metrics...</div>
     </div>
   </header>
 
   <main class="container">
+    <section class="explainer-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Zero-Skew Training &amp; Promotion</h3>
+        <p>A shared scikit-learn <code>ColumnTransformer</code> pipeline computes domain ratios, tunes F1 thresholds via 5-fold CV, and promotes the best model in <strong>MLflow</strong>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Real-Time &amp; Batch Risk API</h3>
+        <p><strong>FastAPI</strong> validates inputs strictly with Pydantic v2, returns <code>LOW / MEDIUM / HIGH</code> risk tiers + top behavioral drivers, and logs traffic to JSONL.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Automated Drift Alerts</h3>
+        <p><strong>Statistical monitor</strong> checks PSI, 2-sample KS, Chi-Square/TVD, and null-rate spikes—passing normal traffic (<code>HEALTHY</code>) and flagging shifted cohorts (<code>CRITICAL_DRIFT</code>).</p>
+      </div>
+    </section>
+
     <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="card" id="simulator">
+      <div class="card-header">
+        <div>
+          <h2>Interactive Customer Churn Risk Simulator</h2>
+          <span class="hint">Adjust customer features or choose a preset to see live risk tier, probability, and top risk factors</span>
+        </div>
+        <div class="preset-row">
+          <button class="preset-chip" data-preset="high">High-Risk Account</button>
+          <button class="preset-chip" data-preset="medium">At-Risk Growth</button>
+          <button class="preset-chip" data-preset="low">Loyal Enterprise</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <label class="field">
+            <span>Tenure (Months): <strong id="val-tenure">3</strong></span>
+            <input type="range" id="in-tenure" min="1" max="72" value="3" />
+          </label>
+          <label class="field">
+            <span>Monthly Charges ($): <strong id="val-charges">135</strong></span>
+            <input type="range" id="in-charges" min="20" max="250" value="135" />
+          </label>
+          <label class="field">
+            <span>Support Tickets (30d): <strong id="val-tickets">5</strong></span>
+            <input type="range" id="in-tickets" min="0" max="15" value="5" />
+          </label>
+          <label class="field">
+            <span>Active Login Days (30d): <strong id="val-logins">3</strong></span>
+            <input type="range" id="in-logins" min="0" max="30" value="3" />
+          </label>
+          <label class="field">
+            <span>Usage Trend Ratio: <strong id="val-trend">0.48</strong></span>
+            <input type="range" id="in-trend" min="0.15" max="2.00" step="0.01" value="0.48" />
+          </label>
+          <div class="select-row">
+            <label class="field">
+              <span>Contract Type</span>
+              <select id="in-contract">
+                <option value="month-to-month" selected>month-to-month</option>
+                <option value="one-year">one-year</option>
+                <option value="two-year">two-year</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Payment Method</span>
+              <select id="in-payment">
+                <option value="electronic_check" selected>electronic_check</option>
+                <option value="credit_card">credit_card</option>
+                <option value="bank_transfer">bank_transfer</option>
+                <option value="invoice">invoice</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Plan Tier</span>
+              <select id="in-plan">
+                <option value="starter">starter</option>
+                <option value="growth" selected>growth</option>
+                <option value="enterprise">enterprise</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="use-local-predict" />
+            <span>Call live FastAPI <code>http://localhost:8000/predict</code> when running locally</span>
+          </label>
+        </div>
+
+        <div class="sim-result" id="sim-result"></div>
+      </div>
+    </section>
 
     <section class="card">
       <div class="card-header">
-        <h2>Model Comparison Leaderboard (Holdout Test Set)</h2>
-        <span class="hint">Promoted champion selected by PR-AUC &amp; ROC-AUC</span>
+        <h2>Model Comparison Leaderboard (2,500 Holdout Customers)</h2>
+        <span class="hint">Promoted champion selected by Holdout PR-AUC &amp; ROC-AUC</span>
       </div>
       <div class="table-wrap">
         <table id="leaderboard-table">
@@ -49,25 +147,35 @@
     <section class="grid-two">
       <article class="card">
         <div class="card-header">
-          <h2>ROC &amp; PR Curves</h2>
-          <span class="hint">Holdout ROC curves across candidate models</span>
+          <h2>Holdout Curves</h2>
+          <div class="filter-group" id="curve-toggle">
+            <button class="filter-btn active" data-curve="roc">ROC Curves</button>
+            <button class="filter-btn" data-curve="pr">PR Curves</button>
+          </div>
         </div>
         <div id="roc-chart" class="chart-box"></div>
       </article>
 
       <article class="card">
         <div class="card-header">
-          <h2>Top Feature Importances</h2>
-          <span class="hint">Normalized champion model feature weights</span>
+          <h2>Top Feature Importances &amp; Confusion Matrix</h2>
+          <span class="hint">Champion XGBoost drivers &amp; holdout counts</span>
         </div>
         <div id="importance-chart" class="chart-box"></div>
+        <div id="confusion-box" class="cm-grid"></div>
       </article>
     </section>
 
     <section class="card">
       <div class="card-header">
-        <h2>Normal vs. Drifted Batch PSI Comparison</h2>
-        <span class="hint">Thresholds: &lt;0.10 Pass, 0.10–0.25 Warning, &gt;0.25 Critical</span>
+        <div>
+          <h2>Normal vs. Drifted Batch PSI &amp; Feature Diagnostics</h2>
+          <span class="hint">Thresholds: &lt;0.10 Pass, 0.10–0.25 Warning, &gt;0.25 Critical</span>
+        </div>
+        <div class="filter-group" id="drift-batch-toggle">
+          <button class="filter-btn active" data-batch="production_batch_drifted">Drifted Batch Details</button>
+          <button class="filter-btn" data-batch="production_batch_normal">Normal Batch Details</button>
+        </div>
       </div>
       <div id="psi-chart" class="chart-box"></div>
       <div class="table-wrap" style="margin-top: 1rem;">
@@ -87,12 +195,28 @@
           <tbody></tbody>
         </table>
       </div>
+      <div class="table-wrap" style="margin-top: 1rem;">
+        <table id="feature-drift-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>PSI / TVD</th>
+              <th>Stat Test (KS / Chi2)</th>
+              <th>p-value</th>
+              <th>Missing Rate (Cur / Ref)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      Generated from <code>docs/data/ml_metrics.json</code> via <code>python -m src.monitoring.drift_monitor</code>.
+      <strong>ChurnGuard ML</strong> (<code>ml-churn-serving-api</code>) — Generated from <code>docs/data/ml_metrics.json</code> via <code>python -m src.monitoring.drift_monitor</code>.
     </div>
   </footer>
 

@@ -14,6 +14,8 @@ from typing import Any
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from src import __version__
 from src.api.schemas import (
@@ -27,6 +29,7 @@ from src.api.schemas import (
     RiskFactor,
 )
 from src.config import (
+    PROJECT_ROOT,
     RAW_FEATURE_COLUMNS,
     get_inference_log_path,
     get_model_artifact_path,
@@ -383,3 +386,12 @@ def predict_batch(payload: BatchPredictRequest) -> BatchPredictResponse:
         ),
         predictions=predictions,
     )
+
+
+_docs_dir = PROJECT_ROOT / "docs"
+if _docs_dir.exists():
+    app.mount("/ui", StaticFiles(directory=str(_docs_dir), html=True), name="ui")
+
+    @app.get("/", include_in_schema=False)
+    def root_redirect() -> RedirectResponse:
+        return RedirectResponse(url="/ui/")

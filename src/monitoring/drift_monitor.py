@@ -315,6 +315,8 @@ def build_dashboard_metrics(
 ) -> dict[str, Any]:
     """Export combined ML training + drift comparison JSON for the static docs/ dashboard."""
     return {
+        "project_title": "ChurnGuard ML",
+        "repo_name": "ml-churn-serving-api",
         "generated_at": drift_report["generated_at"],
         "champion": {
             "model_name": metadata["model_name"],

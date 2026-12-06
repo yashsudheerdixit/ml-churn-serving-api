@@ -1,5 +1,7 @@
 {
-  "generated_at": "2026-12-06T22:52:43.633094+00:00",
+  "project_title": "ChurnGuard ML",
+  "repo_name": "ml-churn-serving-api",
+  "generated_at": "2026-12-06T23:01:04.646660+00:00",
   "champion": {
     "model_name": "xgboost",
     "model_version": "v1.2",

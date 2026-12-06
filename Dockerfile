@@ -24,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY --from=builder /install /usr/local
 COPY src ./src
 COPY artifacts ./artifacts
+COPY docs ./docs
 
 EXPOSE 8000
 
