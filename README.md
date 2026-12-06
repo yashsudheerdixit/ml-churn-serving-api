@@ -28,13 +28,13 @@ flowchart LR
 
 ## Model Comparison Leaderboard (Holdout Set: 2,500 Customers)
 
-Trained via `python -m src.training.train` with 5-fold stratified CV threshold tuning on `train.csv` (`10,000` rows, `19.8%` churn) and evaluated on `holdout_test.csv` (`2,500` rows, `20.5%` churn):
+Trained via `python -m src.training.train` using 5-fold stratified CV + `CalibratedClassifierCV` (sigmoid calibration) + out-of-fold F1 threshold tuning on `train.csv` (`10,000` rows, `19.8%` churn). The champion is selected strictly on **cross-validation metrics** (zero holdout selection leakage) and evaluated once on `holdout_test.csv` (`2,500` rows, `20.5%` churn):
 
 | Model | Optimal Threshold | Holdout ROC-AUC | Holdout PR-AUC | F1 | Brier Score | Status |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **xgboost** | 0.61 | **0.8286** | **0.6093** | 0.5511 | 0.1606 | Promoted Champion (`v1.2`) |
-| **random_forest** | 0.53 | 0.8296 | 0.5991 | 0.5564 | 0.1517 | Challenger |
-| **logistic_regression** | 0.56 | 0.8156 | 0.5726 | 0.5361 | 0.1781 | Baseline |
+| **xgboost** | 0.20 | **0.8321** | **0.6098** | **0.5536** | **0.1181** | Promoted Champion (`v1.3`) |
+| **random_forest** | 0.24 | 0.8267 | 0.6031 | 0.5506 | 0.1189 | Challenger |
+| **logistic_regression** | 0.28 | 0.8149 | 0.5763 | 0.5309 | 0.1231 | Baseline |
 
 ---
 
@@ -44,13 +44,17 @@ Output from `python -m src.monitoring.drift_monitor` comparing incoming producti
 
 | Batch | Rows | Overall Status | Prediction PSI | Cur Mean Churn Prob | Critical Checks | Warning Checks |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: |
-| `production_batch_normal` | 1,000 | **HEALTHY** | 0.0070 | 0.3695 | 0 | 0 |
-| `production_batch_drifted` | 1,000 | **CRITICAL_DRIFT** | 2.6750 | 0.8198 | 9 | 0 |
+| `production_batch_normal` | 1,000 | **HEALTHY** | 0.0102 | 0.1931 | 0 | 0 |
+| `production_batch_drifted` | 1,000 | **CRITICAL_DRIFT** | 3.1238 | 0.6789 | 9 | 0 |
 
 Key triggers observed on `production_batch_drifted`:
 - `monthly_charges`: PSI `3.3397`, mean shifted `$78.87 -> $130.77`, missing rate `0.032 -> 0.117` (`CRITICAL`)
 - `support_tickets_30d`: PSI `2.4641`, mean shifted `1.26 -> 4.15`, missing rate `0.028 -> 0.127` (`CRITICAL`)
 - `contract_type`: TVD `0.2528` (`chi2 = 225.94`, `p < 0.001`), missing rate `0.030 -> 0.118` (`CRITICAL`)
+
+Note on production portability & explanations:
+- `/predict` computes native **XGBoost TreeSHAP** (`pred_contribs=True`) per-customer feature attributions in `< 1ms` rather than hardcoded rules.
+- Sample CSVs and `champion_model.joblib` are tracked in Git so Docker builds run immediately without external storage; in production, artifacts and datasets move to S3/DVC/MLflow Artifact Store.
 
 Full incident report: [`reports/drift_incident_report.md`](reports/drift_incident_report.md)
 

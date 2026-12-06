@@ -106,8 +106,8 @@ function initSimulator(data) {
       0.042 * rec.tenure_months +
       0.65 * (rec.tenure_months <= 4 ? 1 : 0);
 
-    // Calibrate to balanced XGBoost probability scale (~threshold 0.61)
-    const prob = 1 / (1 + Math.exp(-(logit + 1.15)));
+    // Calibrated probability aligned with data-generating log-odds
+    const prob = 1 / (1 + Math.exp(-logit));
     const factors = [];
     if (rec.support_tickets_30d >= 3) factors.push(`Elevated 30d support tickets (${rec.support_tickets_30d} vs 1.26 baseline)`);
     if (rec.contract_type === "month-to-month") factors.push("Month-to-month contract carries higher churn propensity");
@@ -118,7 +118,7 @@ function initSimulator(data) {
     if (rec.payment_method === "electronic_check") factors.push("Electronic check payment method elevates churn risk");
     if (!factors.length) factors.push("No elevated churn risk indicators triggered");
 
-    const tier = prob >= Math.max(0.65, threshold + 0.15) ? "HIGH" : prob >= Math.max(0.32, threshold - 0.1) ? "MEDIUM" : "LOW";
+    const tier = prob >= Math.max(0.55, threshold + 0.15) ? "HIGH" : prob >= Math.max(0.22, threshold - 0.1) ? "MEDIUM" : "LOW";
     return {
       source: "Interactive Browser Scorer",
       churn_probability: prob,

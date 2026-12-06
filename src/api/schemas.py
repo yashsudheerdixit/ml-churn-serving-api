@@ -31,6 +31,7 @@ class BatchPredictRequest(BaseModel):
 class RiskFactor(BaseModel):
     feature: str
     value: Any
+    contribution: float = 0.0
     reason: str
 
 

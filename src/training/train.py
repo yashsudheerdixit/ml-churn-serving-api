@@ -14,6 +14,7 @@ import mlflow.sklearn
 import numpy as np
 import pandas as pd
 from mlflow.tracking import MlflowClient
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -83,6 +84,20 @@ def _sample_curve_points(x_arr: np.ndarray, y_arr: np.ndarray, n_points: int = 2
     return [{"x": round(float(x_arr[i]), 4), "y": round(float(y_arr[i]), 4)} for i in indices]
 
 
+def _estimator_importance_vector(estimator: Any, n_features: int) -> np.ndarray:
+    if hasattr(estimator, "calibrated_classifiers_"):
+        vecs = [
+            _estimator_importance_vector(cal.estimator, n_features)
+            for cal in estimator.calibrated_classifiers_
+        ]
+        return np.mean(vecs, axis=0)
+    if hasattr(estimator, "feature_importances_"):
+        return np.asarray(estimator.feature_importances_, dtype=float)
+    if hasattr(estimator, "coef_"):
+        return np.abs(np.asarray(estimator.coef_, dtype=float).ravel())
+    return np.zeros(n_features, dtype=float)
+
+
 def _extract_feature_importances(pipeline: Pipeline, top_n: int = 12) -> list[dict[str, Any]]:
     pre = pipeline.named_steps["pre"]
     clf = pipeline.named_steps["clf"]
@@ -96,13 +111,7 @@ def _extract_feature_importances(pipeline: Pipeline, top_n: int = 12) -> list[di
             encoder = trans.named_steps["encoder"]
             feature_names.extend(encoder.get_feature_names_out(cols).tolist())
 
-    if hasattr(clf, "feature_importances_"):
-        raw_imp = np.asarray(clf.feature_importances_, dtype=float)
-    elif hasattr(clf, "coef_"):
-        raw_imp = np.abs(np.asarray(clf.coef_, dtype=float).ravel())
-    else:
-        raw_imp = np.zeros(len(feature_names), dtype=float)
-
+    raw_imp = _estimator_importance_vector(clf, len(feature_names))
     total = float(raw_imp.sum()) or 1.0
     norm_imp = raw_imp / total
     pairs = sorted(
@@ -191,57 +200,63 @@ def train_and_promote(
     X_test = test_df[RAW_FEATURE_COLUMNS]
     y_test = test_df[TARGET_COLUMN].to_numpy(dtype=int)
 
-    pos_count = int((y_train == 1).sum())
-    neg_count = int((y_train == 0).sum())
-    scale_pos_weight = round(neg_count / max(pos_count, 1), 3)
-
     candidates: list[tuple[str, Any, dict[str, Any]]] = [
         (
             "logistic_regression",
-            LogisticRegression(
-                max_iter=1000,
-                C=0.5,
-                class_weight="balanced",
-                random_state=42,
+            CalibratedClassifierCV(
+                estimator=LogisticRegression(
+                    max_iter=1000,
+                    C=0.5,
+                    random_state=42,
+                ),
+                method="sigmoid",
+                cv=3,
             ),
-            {"model_family": "LogisticRegression", "C": 0.5, "class_weight": "balanced"},
+            {"model_family": "LogisticRegression", "C": 0.5, "calibration": "sigmoid_cv3"},
         ),
         (
             "random_forest",
-            RandomForestClassifier(
-                n_estimators=200,
-                max_depth=10,
-                min_samples_leaf=5,
-                class_weight="balanced_subsample",
-                random_state=42,
-                n_jobs=-1,
+            CalibratedClassifierCV(
+                estimator=RandomForestClassifier(
+                    n_estimators=200,
+                    max_depth=10,
+                    min_samples_leaf=5,
+                    random_state=42,
+                    n_jobs=-1,
+                ),
+                method="sigmoid",
+                cv=3,
             ),
             {
                 "model_family": "RandomForestClassifier",
                 "n_estimators": 200,
                 "max_depth": 10,
                 "min_samples_leaf": 5,
+                "calibration": "sigmoid_cv3",
             },
         ),
         (
             "xgboost",
-            XGBClassifier(
-                n_estimators=220,
-                max_depth=4,
-                learning_rate=0.06,
-                subsample=0.85,
-                colsample_bytree=0.85,
-                scale_pos_weight=scale_pos_weight,
-                eval_metric="logloss",
-                random_state=42,
-                n_jobs=4,
+            CalibratedClassifierCV(
+                estimator=XGBClassifier(
+                    n_estimators=220,
+                    max_depth=4,
+                    learning_rate=0.06,
+                    subsample=0.85,
+                    colsample_bytree=0.85,
+                    eval_metric="logloss",
+                    random_state=42,
+                    n_jobs=4,
+                ),
+                method="sigmoid",
+                cv=3,
             ),
             {
                 "model_family": "XGBClassifier",
                 "n_estimators": 220,
                 "max_depth": 4,
                 "learning_rate": 0.06,
-                "scale_pos_weight": scale_pos_weight,
+                "calibration": "sigmoid_cv3",
             },
         ),
     ]
@@ -321,8 +336,9 @@ def train_and_promote(
                 }
             )
 
+    # Select champion strictly via cross-validation metrics (zero holdout selection leakage)
     leaderboard.sort(
-        key=lambda r: (r["holdout_metrics"]["pr_auc"], r["holdout_metrics"]["roc_auc"]),
+        key=lambda r: (r["cv_metrics"]["pr_auc"], r["cv_metrics"]["roc_auc"]),
         reverse=True,
     )
     champion = leaderboard[0]

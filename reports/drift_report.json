@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T23:01:04.646660+00:00",
+  "generated_at": "2026-12-06T23:10:53.492681+00:00",
   "model_name": "xgboost",
-  "model_version": "v1.2",
+  "model_version": "v1.3",
   "batches": [
     {
       "batch_name": "production_batch_normal",
@@ -14,12 +14,12 @@
       },
       "prediction_drift": {
         "status": "PASS",
-        "psi": 0.007,
-        "ks_statistic": 0.0236,
-        "ks_pvalue": 0.813836,
-        "cur_mean_prob": 0.3695,
-        "ref_mean_prob": 0.3773,
-        "cur_predicted_churn_rate": 0.196
+        "psi": 0.0102,
+        "ks_statistic": 0.0214,
+        "ks_pvalue": 0.893361,
+        "cur_mean_prob": 0.1931,
+        "ref_mean_prob": 0.1977,
+        "cur_predicted_churn_rate": 0.258
       },
       "numeric_features": {
         "tenure_months": {
@@ -164,12 +164,12 @@
       },
       "prediction_drift": {
         "status": "CRITICAL",
-        "psi": 2.675,
-        "ks_statistic": 0.6324,
+        "psi": 3.1238,
+        "ks_statistic": 0.6508,
         "ks_pvalue": 0.0,
-        "cur_mean_prob": 0.8198,
-        "ref_mean_prob": 0.3773,
-        "cur_predicted_churn_rate": 0.82
+        "cur_mean_prob": 0.6789,
+        "ref_mean_prob": 0.1977,
+        "cur_predicted_churn_rate": 0.875
       },
       "numeric_features": {
         "tenure_months": {

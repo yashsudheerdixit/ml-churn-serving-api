@@ -1,14 +1,14 @@
 # ML Churn Model — Automated Data & Prediction Drift Report
 
-- **Generated (UTC):** `2026-12-06T23:01:04.646660+00:00`
-- **Model:** `xgboost` (`v1.2`)
+- **Generated (UTC):** `2026-12-06T23:10:53.492681+00:00`
+- **Model:** `xgboost` (`v1.3`)
 
 ## 1. Batch Health Summary
 
 | Batch | Rows | Overall Status | Prediction PSI | Cur Mean Churn Prob | Critical Checks | Warning Checks |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: |
-| `production_batch_normal` | 1000 | **HEALTHY** | 0.0070 | 0.3695 | 0 | 0 |
-| `production_batch_drifted` | 1000 | **CRITICAL_DRIFT** | 2.6750 | 0.8198 | 9 | 0 |
+| `production_batch_normal` | 1000 | **HEALTHY** | 0.0102 | 0.1931 | 0 | 0 |
+| `production_batch_drifted` | 1000 | **CRITICAL_DRIFT** | 3.1238 | 0.6789 | 9 | 0 |
 
 ## 2. Feature Diagnostics — `production_batch_normal` (`HEALTHY`)
 

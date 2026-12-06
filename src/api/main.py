@@ -12,7 +12,9 @@ from pathlib import Path
 from typing import Any
 
 import joblib
+import numpy as np
 import pandas as pd
+import xgboost as xgb
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -119,122 +121,112 @@ def get_state() -> ModelRegistryState:
 
 
 def _assign_risk_tier(prob: float, threshold: float) -> str:
-    if prob >= max(0.65, threshold + 0.15):
+    if prob >= max(0.55, threshold + 0.15):
         return "HIGH"
-    if prob >= max(0.32, threshold - 0.10):
+    if prob >= max(0.22, threshold - 0.10):
         return "MEDIUM"
     return "LOW"
 
 
-def _compute_risk_factors(record: dict[str, Any], metadata: dict[str, Any]) -> list[RiskFactor]:
-    """Identify customer-specific behavioral signals aligned with model risk drivers."""
-    ref_num = metadata.get("reference_stats", {}).get("numeric", {})
-    factors: list[tuple[float, RiskFactor]] = []
+def _transformed_feature_names(pre: Any) -> list[str]:
+    col_transformer = pre.named_steps["columns"]
+    names: list[str] = []
+    for name, trans, cols in col_transformer.transformers_:
+        if name == "num":
+            names.extend(list(cols))
+        elif name == "cat":
+            encoder = trans.named_steps["encoder"]
+            names.extend(encoder.get_feature_names_out(cols).tolist())
+    return names
 
-    tickets = record.get("support_tickets_30d")
-    if tickets is not None:
-        ref_mean = float(ref_num.get("support_tickets_30d", {}).get("mean", 1.25))
-        if tickets >= 3:
-            factors.append(
-                (
-                    float(tickets),
-                    RiskFactor(
-                        feature="support_tickets_30d",
-                        value=tickets,
-                        reason=f"Elevated 30d support tickets ({tickets} vs baseline mean {ref_mean:.2f})",
-                    ),
-                )
-            )
 
-    if record.get("contract_type") == "month-to-month":
-        factors.append(
-            (
-                2.5,
-                RiskFactor(
-                    feature="contract_type",
-                    value="month-to-month",
-                    reason="Month-to-month contract carries higher voluntary churn propensity",
-                ),
-            )
-        )
+def _parent_feature_name(encoded_name: str) -> str:
+    for prefix in ("contract_type_", "payment_method_", "plan_tier_"):
+        if encoded_name.startswith(prefix):
+            return prefix[:-1]
+    return encoded_name
 
-    trend = record.get("usage_trend_ratio")
-    if trend is not None and trend < 0.85:
-        factors.append(
-            (
-                (1.0 - float(trend)) * 4.0,
-                RiskFactor(
-                    feature="usage_trend_ratio",
-                    value=trend,
-                    reason=f"Declining product usage trend ({trend:.2f} < 0.85 baseline)",
-                ),
-            )
-        )
 
+def _compute_batch_attributions(
+    df: pd.DataFrame,
+    pipeline: Any,
+) -> list[dict[str, float]]:
+    """Compute per-customer model attributions (native XGBoost TreeSHAP / linear contribs)."""
+    pre = pipeline.named_steps["pre"]
+    clf = pipeline.named_steps["clf"]
+    X_trans = pre.transform(df)
+    feat_names = _transformed_feature_names(pre)
+
+    estimators = (
+        [cal.estimator for cal in clf.calibrated_classifiers_]
+        if hasattr(clf, "calibrated_classifiers_")
+        else [clf]
+    )
+
+    contrib_sum = np.zeros((len(df), len(feat_names)), dtype=float)
+    for est in estimators:
+        if hasattr(est, "get_booster"):
+            dmat = xgb.DMatrix(X_trans)
+            shap_matrix = est.get_booster().predict(dmat, pred_contribs=True)
+            contrib_sum += shap_matrix[:, :-1]
+        elif hasattr(est, "coef_"):
+            coef = np.asarray(est.coef_, dtype=float).ravel()
+            contrib_sum += X_trans * coef
+        elif hasattr(est, "feature_importances_"):
+            imp = np.asarray(est.feature_importances_, dtype=float)
+            contrib_sum += np.abs(X_trans) * imp
+
+    contrib_avg = contrib_sum / max(len(estimators), 1)
+    results: list[dict[str, float]] = []
+    for row_idx in range(len(df)):
+        grouped: dict[str, float] = {}
+        for col_idx, name in enumerate(feat_names):
+            parent = _parent_feature_name(name)
+            grouped[parent] = grouped.get(parent, 0.0) + float(contrib_avg[row_idx, col_idx])
+        results.append(grouped)
+    return results
+
+
+def _format_factor_reason(feature: str, value: Any, contrib: float) -> str:
+    direction = "increases" if contrib >= 0 else "reduces"
+    return f"{feature}={value} ({direction} churn log-odds by {contrib:+.3f} TreeSHAP)"
+
+
+def _compute_risk_factors(
+    record: dict[str, Any],
+    attributions: dict[str, float],
+) -> list[RiskFactor]:
+    """Rank top per-customer model attributions (TreeSHAP / linear contributions)."""
+    enriched: dict[str, Any] = dict(record)
     tenure = record.get("tenure_months")
-    if tenure is not None and tenure <= 6:
-        factors.append(
-            (
-                2.2,
-                RiskFactor(
-                    feature="tenure_months",
-                    value=tenure,
-                    reason=f"Early-lifecycle account ({tenure:.0f} months tenure)",
-                ),
-            )
-        )
-
-    logins = record.get("login_days_30d")
-    if logins is not None and logins <= 7:
-        factors.append(
-            (
-                2.0,
-                RiskFactor(
-                    feature="login_days_30d",
-                    value=logins,
-                    reason=f"Low monthly engagement ({logins:.0f} active login days in 30d)",
-                ),
-            )
-        )
-
     charges = record.get("monthly_charges")
-    if charges is not None:
-        ref_charges = float(ref_num.get("monthly_charges", {}).get("mean", 80.0))
-        if charges > ref_charges * 1.25:
-            factors.append(
-                (
-                    1.6,
-                    RiskFactor(
-                        feature="monthly_charges",
-                        value=charges,
-                        reason=f"Above-average monthly spend (${charges:.2f} vs ${ref_charges:.2f} mean)",
-                    ),
-                )
-            )
+    tickets = record.get("support_tickets_30d")
+    logins = record.get("login_days_30d")
+    trend = record.get("usage_trend_ratio")
+    if tickets is not None and tenure is not None:
+        enriched["tickets_per_month"] = round(float(tickets) / max(float(tenure), 1.0), 3)
+    if charges is not None and logins is not None:
+        enriched["charge_per_login"] = round(float(charges) / (max(float(logins), 0.0) + 1.0), 2)
+    if logins is not None and trend is not None:
+        enriched["engagement_score"] = round(float(logins) * float(trend), 2)
 
-    if record.get("payment_method") == "electronic_check":
-        factors.append(
-            (
-                1.3,
-                RiskFactor(
-                    feature="payment_method",
-                    value="electronic_check",
-                    reason="Electronic check payment method correlates with higher involuntary/voluntary churn",
-                ),
-            )
+    positive = sorted(
+        [(feat, val) for feat, val in attributions.items() if val > 0],
+        key=lambda item: -item[1],
+    )
+    chosen = positive[:3] if positive else sorted(
+        attributions.items(), key=lambda item: -abs(item[1])
+    )[:3]
+
+    return [
+        RiskFactor(
+            feature=feat,
+            value=enriched.get(feat),
+            contribution=round(val, 4),
+            reason=_format_factor_reason(feat, enriched.get(feat), val),
         )
-
-    factors.sort(key=lambda pair: -pair[0])
-    top = [rf for _, rf in factors[:3]]
-    if not top:
-        top = [
-            RiskFactor(
-                feature="overall_profile",
-                value="stable",
-                reason="No elevated churn risk indicators triggered",
-            )
-        ]
-    return top
+        for feat, val in chosen
+    ]
 
 
 @asynccontextmanager
@@ -328,7 +320,8 @@ def predict_single(payload: CustomerFeatures) -> PredictionResponse:
     threshold = float(state.metadata["optimal_threshold"])
     pred = int(prob >= threshold)
     tier = _assign_risk_tier(prob, threshold)
-    factors = _compute_risk_factors(record, state.metadata)
+    attributions = _compute_batch_attributions(df, state.pipeline)[0]
+    factors = _compute_risk_factors(record, attributions)
     state.append_inference_logs([record], [prob], [pred])
 
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
@@ -349,6 +342,7 @@ def predict_batch(payload: BatchPredictRequest) -> BatchPredictResponse:
     records = [item.model_dump() for item in payload.records]
     df = pd.DataFrame(records)[RAW_FEATURE_COLUMNS]
     probs = state.pipeline.predict_proba(df)[:, 1].astype(float).tolist()
+    batch_attribs = _compute_batch_attributions(df, state.pipeline)
     threshold = float(state.metadata["optimal_threshold"])
 
     predictions: list[PredictionResponse] = []
@@ -356,7 +350,7 @@ def predict_batch(payload: BatchPredictRequest) -> BatchPredictResponse:
     tier_counts = {"LOW": 0, "MEDIUM": 0, "HIGH": 0}
     per_item_latency = round(((time.perf_counter() - t0) * 1000.0) / max(len(records), 1), 3)
 
-    for record, prob in zip(records, probs, strict=False):
+    for record, prob, attribs in zip(records, probs, batch_attribs, strict=False):
         pred = int(prob >= threshold)
         tier = _assign_risk_tier(prob, threshold)
         tier_counts[tier] += 1
@@ -366,7 +360,7 @@ def predict_batch(payload: BatchPredictRequest) -> BatchPredictResponse:
                 churn_probability=round(prob, 4),
                 churn_prediction=pred,
                 risk_tier=tier,  # type: ignore[arg-type]
-                top_risk_factors=_compute_risk_factors(record, state.metadata),
+                top_risk_factors=_compute_risk_factors(record, attribs),
                 latency_ms=per_item_latency,
             )
         )
