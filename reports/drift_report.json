@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-06T22:52:43.633094+00:00",
+  "model_name": "xgboost",
+  "model_version": "v1.2",
+  "batches": [
+    {
+      "batch_name": "production_batch_normal",
+      "n_rows": 1000,
+      "overall_status": "HEALTHY",
+      "status_counts": {
+        "PASS": 9,
+        "WARNING": 0,
+        "CRITICAL": 0
+      },
+      "prediction_drift": {
+        "status": "PASS",
+        "psi": 0.007,
+        "ks_statistic": 0.0236,
+        "ks_pvalue": 0.813836,
+        "cur_mean_prob": 0.3695,
+        "ref_mean_prob": 0.3773,
+        "cur_predicted_churn_rate": 0.196
+      },
+      "numeric_features": {
+        "tenure_months": {
+          "status": "PASS",
+          "psi": 0.0145,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0216,
+          "ks_pvalue": 0.895402,
+          "cur_mean": 23.3479,
+          "ref_mean": 23.0885,
+          "cur_missing_rate": 0.04,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0095,
+          "missing_status": "PASS"
+        },
+        "monthly_charges": {
+          "status": "PASS",
+          "psi": 0.007,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0388,
+          "ks_pvalue": 0.239921,
+          "cur_mean": 77.803,
+          "ref_mean": 78.8665,
+          "cur_missing_rate": 0.027,
+          "ref_missing_rate": 0.0317,
+          "missing_delta": -0.0047,
+          "missing_status": "PASS"
+        },
+        "support_tickets_30d": {
+          "status": "PASS",
+          "psi": 0.0044,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0305,
+          "ks_pvalue": 0.527802,
+          "cur_mean": 1.2995,
+          "ref_mean": 1.2579,
+          "cur_missing_rate": 0.035,
+          "ref_missing_rate": 0.028,
+          "missing_delta": 0.007,
+          "missing_status": "PASS"
+        },
+        "login_days_30d": {
+          "status": "PASS",
+          "psi": 0.0184,
+          "psi_status": "PASS",
+          "ks_statistic": 0.022,
+          "ks_pvalue": 0.883369,
+          "cur_mean": 15.8925,
+          "ref_mean": 15.9075,
+          "cur_missing_rate": 0.033,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0025,
+          "missing_status": "PASS"
+        },
+        "usage_trend_ratio": {
+          "status": "PASS",
+          "psi": 0.0023,
+          "psi_status": "PASS",
+          "ks_statistic": 0.0319,
+          "ks_pvalue": 0.468434,
+          "cur_mean": 1.021,
+          "ref_mean": 1.0166,
+          "cur_missing_rate": 0.032,
+          "ref_missing_rate": 0.0303,
+          "missing_delta": 0.0017,
+          "missing_status": "PASS"
+        }
+      },
+      "categorical_features": {
+        "contract_type": {
+          "status": "PASS",
+          "tvd": 0.0198,
+          "chi2_statistic": 2.2046,
+          "chi2_pvalue": 0.332112,
+          "cur_category_probs": {
+            "month-to-month": 0.4995,
+            "one-year": 0.2718,
+            "two-year": 0.2287
+          },
+          "ref_category_probs": {
+            "month-to-month": 0.5193,
+            "one-year": 0.2697,
+            "two-year": 0.211
+          },
+          "cur_missing_rate": 0.025,
+          "ref_missing_rate": 0.0299,
+          "missing_delta": -0.0049,
+          "missing_status": "PASS"
+        },
+        "payment_method": {
+          "status": "PASS",
+          "tvd": 0.0217,
+          "chi2_statistic": 3.0281,
+          "chi2_pvalue": 0.387319,
+          "cur_category_probs": {
+            "bank_transfer": 0.2581,
+            "credit_card": 0.3375,
+            "electronic_check": 0.2612,
+            "invoice": 0.1432
+          },
+          "ref_category_probs": {
+            "bank_transfer": 0.2388,
+            "credit_card": 0.3383,
+            "electronic_check": 0.2822,
+            "invoice": 0.1407
+          },
+          "cur_missing_rate": 0.043,
+          "ref_missing_rate": 0.0259,
+          "missing_delta": 0.0171,
+          "missing_status": "PASS"
+        },
+        "plan_tier": {
+          "status": "PASS",
+          "tvd": 0.0231,
+          "chi2_statistic": 3.3447,
+          "chi2_pvalue": 0.187805,
+          "cur_category_probs": {
+            "enterprise": 0.1489,
+            "growth": 0.3961,
+            "starter": 0.455
+          },
+          "ref_category_probs": {
+            "enterprise": 0.1671,
+            "growth": 0.373,
+            "starter": 0.46
+          },
+          "cur_missing_rate": 0.033,
+          "ref_missing_rate": 0.0286,
+          "missing_delta": 0.0044,
+          "missing_status": "PASS"
+        }
+      }
+    },
+    {
+      "batch_name": "production_batch_drifted",
+      "n_rows": 1000,
+      "overall_status": "CRITICAL_DRIFT",
+      "status_counts": {
+        "PASS": 0,
+        "WARNING": 0,
+        "CRITICAL": 9
+      },
+      "prediction_drift": {
+        "status": "CRITICAL",
+        "psi": 2.675,
+        "ks_statistic": 0.6324,
+        "ks_pvalue": 0.0,
+        "cur_mean_prob": 0.8198,
+        "ref_mean_prob": 0.3773,
+        "cur_predicted_churn_rate": 0.82
+      },
+      "numeric_features": {
+        "tenure_months": {
+          "status": "CRITICAL",
+          "psi": 0.9192,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3976,
+          "ks_pvalue": 0.0,
+          "cur_mean": 11.3597,
+          "ref_mean": 23.0885,
+          "cur_missing_rate": 0.116,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0855,
+          "missing_status": "CRITICAL"
+        },
+        "monthly_charges": {
+          "status": "CRITICAL",
+          "psi": 3.3397,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.4428,
+          "ks_pvalue": 0.0,
+          "cur_mean": 130.7737,
+          "ref_mean": 78.8665,
+          "cur_missing_rate": 0.117,
+          "ref_missing_rate": 0.0317,
+          "missing_delta": 0.0853,
+          "missing_status": "CRITICAL"
+        },
+        "support_tickets_30d": {
+          "status": "CRITICAL",
+          "psi": 2.4641,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.663,
+          "ks_pvalue": 0.0,
+          "cur_mean": 4.1546,
+          "ref_mean": 1.2579,
+          "cur_missing_rate": 0.127,
+          "ref_missing_rate": 0.028,
+          "missing_delta": 0.099,
+          "missing_status": "CRITICAL"
+        },
+        "login_days_30d": {
+          "status": "CRITICAL",
+          "psi": 0.98,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3983,
+          "ks_pvalue": 0.0,
+          "cur_mean": 9.6968,
+          "ref_mean": 15.9075,
+          "cur_missing_rate": 0.103,
+          "ref_missing_rate": 0.0305,
+          "missing_delta": 0.0725,
+          "missing_status": "CRITICAL"
+        },
+        "usage_trend_ratio": {
+          "status": "CRITICAL",
+          "psi": 0.9979,
+          "psi_status": "CRITICAL",
+          "ks_statistic": 0.3822,
+          "ks_pvalue": 0.0,
+          "cur_mean": 0.7499,
+          "ref_mean": 1.0166,
+          "cur_missing_rate": 0.104,
+          "ref_missing_rate": 0.0303,
+          "missing_delta": 0.0737,
+          "missing_status": "CRITICAL"
+        }
+      },
+      "categorical_features": {
+        "contract_type": {
+          "status": "CRITICAL",
+          "tvd": 0.2528,
+          "chi2_statistic": 225.942,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "month-to-month": 0.7721,
+            "one-year": 0.1327,
+            "two-year": 0.0952
+          },
+          "ref_category_probs": {
+            "month-to-month": 0.5193,
+            "one-year": 0.2697,
+            "two-year": 0.211
+          },
+          "cur_missing_rate": 0.118,
+          "ref_missing_rate": 0.0299,
+          "missing_delta": 0.0881,
+          "missing_status": "CRITICAL"
+        },
+        "payment_method": {
+          "status": "CRITICAL",
+          "tvd": 0.1812,
+          "chi2_statistic": 147.4874,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "bank_transfer": 0.1795,
+            "credit_card": 0.2163,
+            "electronic_check": 0.4591,
+            "invoice": 0.145
+          },
+          "ref_category_probs": {
+            "bank_transfer": 0.2388,
+            "credit_card": 0.3383,
+            "electronic_check": 0.2822,
+            "invoice": 0.1407
+          },
+          "cur_missing_rate": 0.131,
+          "ref_missing_rate": 0.0259,
+          "missing_delta": 0.1051,
+          "missing_status": "CRITICAL"
+        },
+        "plan_tier": {
+          "status": "CRITICAL",
+          "tvd": 0.1569,
+          "chi2_statistic": 123.9557,
+          "chi2_pvalue": 0.0,
+          "cur_category_probs": {
+            "enterprise": 0.2849,
+            "growth": 0.412,
+            "starter": 0.3031
+          },
+          "ref_category_probs": {
+            "enterprise": 0.1671,
+            "growth": 0.373,
+            "starter": 0.46
+          },
+          "cur_missing_rate": 0.119,
+          "ref_missing_rate": 0.0286,
+          "missing_delta": 0.0904,
+          "missing_status": "CRITICAL"
+        }
+      }
+    }
+  ]
+}
